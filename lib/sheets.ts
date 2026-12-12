@@ -5,7 +5,7 @@ type Tables = { services: Service; projects: Project; leads: Lead };
 
 async function call<T>(body: Record<string, unknown>): Promise<T> {
   const url = process.env.SHEETS_URL, key = process.env.SHEETS_KEY;
-  if (!url || !key) throw new Error("SHEETS_URL / SHEETS_KEY belum diisi");
+  if (!url || !key) throw new Error("https://script.google.com/macros/s/AKfycbwr_oG_zDmydKN_fg95cuil9tP6X-_jBSTo6TBlGgrtWnJ25Jz8LG-wS9QrEbGEFrtz/exec / Blackberry123");
   const res = await fetch(url, {
     method: "POST", redirect: "follow", cache: "no-store",
     headers: { "Content-Type": "text/plain;charset=utf-8" }, // text/plain: Apps Script tidak butuh preflight CORS
