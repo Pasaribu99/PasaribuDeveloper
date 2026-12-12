@@ -6,7 +6,7 @@ import { profile } from "@/lib/profile";
 export const revalidate = 60; // data dari Sheets di-cache 60 detik
 
 const brand = process.env.NEXT_PUBLIC_BRAND ?? "Pasaribu Developer";
-const wa = process.env.NEXT_PUBLIC_WA ?? "6281234567890";
+const wa = process.env.NEXT_PUBLIC_WA ?? "628111971951";
 const SEGMENTS = [
   { key: "PERKANTORAN", title: "Perkantoran", desc: "Instansi, perusahaan, dan organisasi" },
   { key: "UMKM", title: "UMKM", desc: "Usaha kecil yang ingin jualan online" },
