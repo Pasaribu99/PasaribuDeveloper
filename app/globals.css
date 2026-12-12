@@ -88,3 +88,23 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .login{max-width:380px;margin:12vh auto;padding:0 20px}
 @media(max-width:700px){.stats{grid-template-columns:1fr 1fr}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+.profile{display:grid;grid-template-columns:1.2fr .8fr;gap:48px;align-items:start}
+.chips{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.chips li{background:var(--mist);border-radius:99px;padding:6px 14px;font-size:14px;font-weight:600}
+.idcard{background:var(--paper);border:1px solid var(--mist);border-radius:18px;padding:24px;text-align:center;display:grid;gap:6px}
+.idcard img{width:100%;mix-blend-mode:multiply}
+.idcard span{color:var(--muted);font-size:14px}.idcard em{font-style:normal;color:var(--amber);font-weight:700}
+.princ{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:56px}
+.princ div{border-top:3px solid var(--cobalt);padding-top:14px}.princ h3{font-size:19px;margin-bottom:6px}.princ p{color:var(--muted);font-size:15px}
+.projs{margin-top:56px}.projs h3{font-size:24px;margin-bottom:12px}
+.projs article{display:grid;grid-template-columns:1fr 2fr;gap:8px 24px;padding:16px 0;border-top:1px solid var(--mist)}
+.projs small{color:var(--muted);display:block}.projs p{color:var(--muted);font-size:15px}.projs strong{color:var(--ink)}
+@media(max-width:900px){.profile{grid-template-columns:1fr}.princ{grid-template-columns:1fr 1fr}.projs article{grid-template-columns:1fr}}
+@media(max-width:560px){.princ{grid-template-columns:1fr}}
+
+.idcard img.photo{mix-blend-mode:normal;border-radius:14px;aspect-ratio:1;object-fit:cover;margin-bottom:6px}
+.socials{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:8px}.socials a{border:1.5px solid var(--ink);border-radius:99px;padding:4px 14px;font-size:14px;font-weight:600}.socials a:hover{background:var(--ink);color:#fff}
+.timeline{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:56px}.timeline h3{font-size:24px;margin-bottom:12px}
+.timeline article{padding:14px 0;border-top:1px solid var(--mist)}.timeline small{color:var(--cobalt);font-weight:700;display:block}.timeline p{color:var(--muted);font-size:15px}
+@media(max-width:700px){.timeline{grid-template-columns:1fr}}

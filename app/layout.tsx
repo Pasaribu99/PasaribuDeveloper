@@ -4,7 +4,7 @@ import "./globals.css";
 
 const display = Bricolage_Grotesque({ subsets: ["latin"], variable: "--f-display" });
 const body = Instrument_Sans({ subsets: ["latin"], variable: "--f-body" });
-const brand = process.env.NEXT_PUBLIC_BRAND ?? "Pasaribu Develepor";
+const brand = process.env.NEXT_PUBLIC_BRAND ?? "Pasaribu Developer";
 
 export const metadata: Metadata = {
   title: `${brand} - Jasa Pembuatan Website Perkantoran, UMKM & Kepegawaian`,

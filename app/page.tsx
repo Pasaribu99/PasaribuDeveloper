@@ -1,10 +1,11 @@
 import { unstable_cache } from "next/cache";
 import { sheets } from "@/lib/sheets";
 import ContactForm from "./ContactForm";
+import { profile } from "@/lib/profile";
 
 export const revalidate = 60; // data dari Sheets di-cache 60 detik
 
-const brand = process.env.NEXT_PUBLIC_BRAND ?? "Pasaribu Develepor";
+const brand = process.env.NEXT_PUBLIC_BRAND ?? "Pasaribu Developer";
 const wa = process.env.NEXT_PUBLIC_WA ?? "6281234567890";
 const SEGMENTS = [
   { key: "PERKANTORAN", title: "Perkantoran", desc: "Instansi, perusahaan, dan organisasi" },
@@ -34,7 +35,7 @@ export default async function Home() {
         <div className="wrap">
           <a href="#" className="logo"><img src="/logo-icon.png" alt="" width={36} height={36} />{brand}</a>
           <nav>
-            <a href="#solusi">Solusi</a><a href="#studi-kasus">Studi Kasus</a>
+            <a href="#solusi">Solusi</a><a href="#profil">Profil</a>
             <a href="#cara-pemesanan">Cara Pemesanan</a><a href="#kontak">Kontak</a>
           </nav>
           <a href="#kontak" className="btn btn-primary">Konsultasi Gratis</a>
@@ -84,17 +85,46 @@ export default async function Home() {
         </div>
       </section>
 
-      <section className="section dark" id="studi-kasus">
+      <section className="section" id="profil" style={{ background: "var(--white)" }}>
         <div className="wrap">
-          <h2>Contoh hasil yang bisa Anda harapkan.</h2>
-          <p className="lead">Ganti data contoh ini dengan proyek asli Anda lewat database.</p>
-          <div className="cases">
-            {projects.map((p) => (
-              <article className="case" key={p.id}>
-                <small>{p.client}</small><h3>{p.title}</h3><p>{p.summary}</p><strong>{p.result}</strong>
-              </article>
-            ))}
+          <div className="profile">
+            <div>
+              <h2>{profile.headline}</h2>
+              {profile.bio.map((t) => <p className="lead" key={t} style={{ marginBottom: 14 }}>{t}</p>)}
+              <ul className="chips">{profile.skills.map((k) => <li key={k}>{k}</li>)}</ul>
+            </div>
+            <aside className="idcard">
+              <img src={profile.photo || "/logo.png"} alt={profile.fullName || profile.name} className={profile.photo ? "photo" : ""} />
+              <strong>{profile.fullName || profile.name}</strong>
+              <span>{profile.role}</span>
+              <em>{profile.tagline}</em>
+              {profile.socials.length > 0 && (
+                <nav className="socials">{profile.socials.map((x) => <a key={x.url} href={x.url} target="_blank" rel="noreferrer">{x.label}</a>)}</nav>
+              )}
+            </aside>
           </div>
+          <div className="princ">
+            {profile.principles.map((x) => <div key={x.t}><h3>{x.t}</h3><p>{x.d}</p></div>)}
+          </div>
+          {(profile.experience.length > 0 || profile.education.length > 0) && (
+            <div className="timeline">
+              {([["Pengalaman", profile.experience], ["Pendidikan", profile.education]] as const).map(([label, items]) =>
+                items.length > 0 && (
+                  <div key={label}>
+                    <h3>{label}</h3>
+                    {items.map((i) => <article key={i.title + i.period}><small>{i.period}</small><b>{i.title}</b><p>{i.desc}</p></article>)}
+                  </div>
+                ))}
+            </div>
+          )}
+          {projects.length > 0 && (
+            <div className="projs">
+              <h3>Proyek yang pernah dikerjakan</h3>
+              {projects.map((p) => (
+                <article key={p.id}><b>{p.title}</b><small>{p.client}</small><p>{p.summary} <strong>{p.result}</strong></p></article>
+              ))}
+            </div>
+          )}
         </div>
       </section>
 
